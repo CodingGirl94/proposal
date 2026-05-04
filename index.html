@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power Strength Gym Content Plan</title>
+
+<style>
+:root {
+  --bg: #050505;
+  --panel: #121212;
+  --panel-2: #181818;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #ffffff;
+  --muted: #b8b8b8;
+  --soft: #8d8d8d;
+  --red: #ef2b1d;
+  --red-deep: #b8150d;
+  --shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+  --radius: 22px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(239, 43, 29, 0.14), transparent 28%),
+    linear-gradient(180deg, #020202 0%, #090909 100%);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+}
+
+.page {
+  width: min(1140px, calc(100% - 28px));
+  margin: 0 auto;
+  padding: 28px 0 72px;
+}
+
+.hero {
+  overflow: hidden;
+  border-radius: 30px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.55));
+  box-shadow: var(--shadow);
+}
+
+.hero-image {
+  position: relative;
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 34px;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.78)),
+    url("./assets/podcast-hero.jpg") center 20% / cover no-repeat;
+}
+
+.hero-copy {
+  width: 100%;
+  text-align: center;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(4rem, 11vw, 7.5rem);
+  letter-spacing: -0.06em;
+  color: rgba(255, 255, 255, 0.64);
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.hero-copy p,
+.section-intro,
+.card p,
+.footer-note {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.hero-copy p {
+  max-width: 640px;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.section {
+  padding-top: 64px;
+}
+
+.section-head {
+  margin-bottom: 24px;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 10px;
+  letter-spacing: -0.03em;
+}
+
+.grid {
+  display: grid;
+  gap: 22px;
+}
+
+.podcast-grid,
+.reel-grid,
+.photo-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.photo-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.card {
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.card.feature {
+  grid-column: 1 / -1;
+}
+
+.subhead {
+  color: var(--soft);
+  font-size: 0.95rem;
+  margin-bottom: 18px;
+}
+
+h3 {
+  font-size: 1.55rem;
+  margin-bottom: 6px;
+}
+
+h4 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.list {
+  margin: 0 0 18px;
+  padding-left: 18px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.list.compact li + li {
+  margin-top: 6px;
+}
+
+.highlight {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(239, 43, 29, 0.08);
+  border: 1px solid rgba(239, 43, 29, 0.18);
+}
+
+.highlight strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.scene-box {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.link-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.link-label {
+  width: 100%;
+  color: var(--soft);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.link-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--red), var(--red-deep));
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.link-chip-row {
+  min-width: 110px;
+}
+
+.mini-card {
+  min-height: 100%;
+}
+
+.mini-card h3 {
+  font-size: 1.18rem;
+  margin-bottom: 10px;
+}
+
+.footer {
+  margin-top: 64px;
+  padding: 34px 24px;
+  text-align: center;
+  border-radius: 26px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, #0a0a0a, #121212);
+  box-shadow: var(--shadow);
+}
+
+.footer h2 {
+  margin-bottom: 14px;
+}
+
+.footer-note {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  .podcast-grid,
+  .reel-grid,
+  .photo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-image {
+    min-height: 360px;
+    padding: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    width: min(100% - 18px, 1140px);
+  }
+
+  h1 {
+    font-size: 2.35rem;
+  }
+
+  .hero-title {
+    font-size: 3.2rem;
+  }
+
+  .hero-copy p,
+  .section-intro {
+    font-size: 0.98rem;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+  <section class="hero">
+    <div class="hero-image">
+      <div class="hero-copy">
+        <h1 class="hero-title">Content Plan</h1>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Podcast Content</h2>
+    </div>
+
+    <div class="grid podcast-grid">
+      <article class="card">
+        <h3>Owner Podcast</h3>
+        <div class="subhead">Approx. 30 minutes</div>
+        <p>
+          This podcast focuses on storytelling, vision, and building a strong emotional connection with your audience.
+        </p>
+
+        <h4>Key Questions</h4>
+        <ul class="list compact">
+          <li>Why did you start this gym?</li>
+          <li>What was missing in other gyms?</li>
+          <li>What makes your gym different?</li>
+          <li>What is your mission for your members?</li>
+          <li>What kind of people do you want to attract?</li>
+          <li>What does “success” look like for your members?</li>
+          <li>What is one thing most people get wrong about fitness?</li>
+          <li>What would you tell someone who is afraid to start going to the gym?</li>
+        </ul>
+
+        <div class="highlight">
+          <strong>Key Highlight (Must-Capture Clip)</strong>
+          “Why should someone choose your gym over others?”
+        </div>
+
+        <div class="link-footer">
+          <a class="link-chip link-chip-row" href="https://www.instagram.com/reel/DXZQfw9jpY2/?igsh=NmI1dHF3MGY0MDFo" onclick="return goToLink(this.href)">Example 1</a>
+          <a class="link-chip link-chip-row" href="https://www.instagram.com/reel/DUsm5tMDula/?igsh=eThtazcxaTNqcG9n" onclick="return goToLink(this.href)">Example 2</a>
+          <a class="link-chip link-chip-row" href="https://www.instagram.com/reel/DTvTeHYDlKx/?igsh=MnE5bTdwOGQ4MDUy" onclick="return goToLink(this.href)">Example 3</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Trainer Podcast</h3>
+        <div class="subhead">Approx. 30 minutes</div>
+        <p>
+          This podcast positions the trainer as an expert while covering trending and highly relevant fitness topics.
+        </p>
+
+        <h4>Introduction Questions</h4>
+        <ul class="list compact">
+          <li>What made you become a trainer?</li>
+          <li>What is your biggest passion about being a trainer?</li>
+        </ul>
+
+        <h4>Core Topics</h4>
+        <ul class="list compact">
+          <li>What do you think about peptides, since they are very popular right now?</li>
+          <li>Are supplements actually necessary?</li>
+          <li>What is the biggest mistake beginners make in the gym?</li>
+          <li>How often should people train?</li>
+          <li>Is cardio really “killing gains”?</li>
+          <li>What is the best workout split for busy people?</li>
+          <li>How do you stay consistent long-term?</li>
+          <li>Why do many people not see results?</li>
+        </ul>
+
+        <h4>Short-Form Clip Questions (for Reels)</h4>
+        <ul class="list compact">
+          <li>If you could only do 3 exercises, what would they be?</li>
+          <li>What is overrated in fitness?</li>
+          <li>What is underrated?</li>
+          <li>What is the fastest way to see results?</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Reel Ideas</h2>
+    </div>
+
+    <div class="grid reel-grid">
+      <article class="card">
+        <h3>Concept: “When is AI going to take my job?”</h3>
+        <ul class="list compact">
+          <li>Trainer cleans up equipment throughout the video.</li>
+          <li>Ending text: “Friendly reminder: Please clean up after using machines”</li>
+        </ul>
+
+        <div class="link-footer">
+          <div class="link-label">Style Inspiration</div>
+          <a class="link-chip" href="https://www.instagram.com/reel/DVEO9XgEb4Q/?igsh=ZDYzNnJhendpcmhr" onclick="return goToLink(this.href)">Watch Example</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Concept: Clear and simple explanations of gym equipment</h3>
+
+        <h4>Content Ideas</h4>
+        <ul class="list compact">
+          <li>New machines</li>
+          <li>Glute-focused machines</li>
+          <li>Best machines for triceps, biceps, and more</li>
+        </ul>
+
+        <h4>Execution</h4>
+        <ul class="list compact">
+          <li>Trainer (Daniel) explains the machine in 20 to 40 seconds.</li>
+          <li>Covers the machine name.</li>
+          <li>Covers the target muscle.</li>
+          <li>Shows how to use it properly.</li>
+          <li>Ends with a clear call to action.</li>
+        </ul>
+
+        <div class="scene-box">
+          <h4>Scene Setup</h4>
+          <ul class="list compact">
+            <li>Softbox lighting for a clean, professional look</li>
+            <li>Member (Lotta) demonstrates the movement</li>
+            <li>Trainer stands in front, explaining</li>
+          </ul>
+          <p>This can be turned into a repeatable series of multiple videos.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Picture Content</h2>
+    </div>
+
+    <div class="grid photo-grid">
+      <article class="card mini-card">
+        <h3>Gym Environment Shots</h3>
+        <p>Clean, aesthetic, premium-feel visuals of the space, machines, and atmosphere.</p>
+      </article>
+
+      <article class="card mini-card">
+        <h3>Motivational Quotes</h3>
+        <p>Simple branded quote graphics that reinforce consistency, discipline, and mindset.</p>
+      </article>
+
+      <article class="card mini-card">
+        <h3>Trend-Based Visuals</h3>
+        <p>Creative image content that taps into trends while still feeling aligned with the gym’s brand.</p>
+      </article>
+
+      <article class="card mini-card">
+        <h3>Monthly Highlights</h3>
+        <p>Members, events, progress, and standout moments that help show the gym as a living community.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="footer">
+    <h2>The Goal</h2>
+    <p class="footer-note">
+      Build a strong, recognizable gym brand that people do not just visit, but genuinely feel part of.
+    </p>
+  </section>
+
+</div>
+<script>
+function goToLink(url) {
+  window.location.href = url;
+  return false;
+}
+</script>
+</body>
+</html>
